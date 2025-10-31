@@ -1,417 +1,417 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="style.css">
-    <link href='https://cdn.boxicons.com/fonts/basic/boxicons.min.css' rel='stylesheet'>
-    <script src="//code.tidio.co/ft3qyyasvvhjocrj2lq8vbstugtounnj.js" async></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SinFronterApp</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://cdn.boxicons.com/fonts/basic/boxicons.min.css" rel="stylesheet" />
+  <script src="//code.tidio.co/ft3qyyasvvhjocrj2lq8vbstugtounnj.js" async></script>
 </head>
 <body>
 
-     <header>
-        <img src="/imagenes/image.png" alt="Logo" class="logo">
-        <nav>
-            <a href="#">Inicio</a>
-            <a href="#">Checklist</a>
-            <a href="#">Documentos</a>
-            <a href="#">Comercio</a>
-            <a href="#">Premium</a>
-        </nav>
-        <button class="btn-login" id="openLogin">Iniciar Sesión</button>
-        <div class="icon-group">
-        <i class='bxr  bx-user'  ></i> 
-        <i class='bxr  bx-bell'  ></i> 
-        <i class='bxr  bx-message-circle-check'  ></i> 
-        </div>        
-    </header>
-  
-<section class="hero">
-    <h1>Viaja sin preocupaciones con Nosotros<br>
-       <span>SinFronterApp</span></h1>
+  <!-- HEADER (igual al tuyo) -->
+  <header>
+    <img src="/imagenes/image.png" alt="Logo" class="logo" />
+    <nav>
+      <a href="#">Inicio</a>
+      <a href="#">Checklist</a>
+      <a href="#">Documentos</a>
+      <a href="#">Comercio</a>
+      <a href="#">Premium</a>
+    </nav>
+    <button class="btn-login" id="openLogin">Iniciar Sesión</button>
+    <div class="icon-group">
+      <i class='bx bx-user'></i>
+      <i class='bx bx-bell'></i>
+      <i class='bx bx-message-circle-check'></i>
+    </div>
+  </header>
+
+  <!-- HERO (igual) -->
+  <section class="hero">
+    <h1>Viaja sin preocupaciones con<br><span>SinFronterApp</span></h1>
     <p>La solución completa para gestionar tus trámites migratorios, documentos de viaje y procesos de comercio exterior.</p>
     <button class="btn-primary" id="openLogin">Comenzar Gratis</button>
-</section>
+  </section>
 
-<!-- Tarjeta Próximo Viaje -->
-<div class="viaje-card">
-  <img src="/imagenes/image.png" alt="Logo" class="logo-uno">
-    <h3> Mi Viaje</h3>
+  <!-- TARJETA PRÓXIMO VIAJE -->
+  <div class="viaje-card">
+    <img src="/imagenes/image.png" alt="Logo" class="logo-uno" />
+    <h3>Mi Viaje</h3>
     <p>Progreso general: <strong id="progreso-texto">0%</strong></p>
     <div class="progress-bar">
-        <div class="progress-filled" id="progress-bar"></div>
+      <div class="progress-filled" id="progress-bar"></div>
     </div>
 
-    <!-- Estado dinámico reflejado aquí -->
     <div id="viaje-resumen">
-        <div class="viaje-item" data-id="pasaporte">○ Pasaporte vigente</div>
-        <div class="viaje-item" data-id="visa">○ Visa aprobada</div>
-        <div class="viaje-item" data-id="seguro">○ Seguro de viaje</div>
-        <div class="viaje-item" data-id="hotel">○ Reserva de hotel</div>
-        <div class="viaje-item" data-id="boleto">○ Boleto de avión</div>
+      <div class="viaje-item" data-id="pasaporte">○ Pasaporte vigente</div>
+      <div class="viaje-item" data-id="visa">○ Visa aprobada</div>
+      <div class="viaje-item" data-id="seguro">○ Seguro de viaje</div>
+      <div class="viaje-item" data-id="hotel">○ Reserva de hotel</div>
+      <div class="viaje-item" data-id="boleto">○ Boleto de avión</div>
     </div>
-    <button class="btn-detalle">Ver detalles ▶</button>  
-</div>
-<!-- Botón Flotante Corazón -->
+    <button class="btn-detalle">Ver detalles ▶</button>
+  </div>
 
-<button class="pet-btn" id="openMascotas">❤</button>
+  <!-- BOTÓN FLOTANTE MASCOTAS -->
+  <button class="pet-btn" id="openMascotas">❤</button>
 
-<!-- Modal Mascotas -->
-<div class="modal" id="modalMascotas">
+  <!-- MODAL MASCOTAS (AHORA incluye un form con IDs que el script espera) -->
+  <div class="modal" id="modalMascotas">
     <div class="modal-content">
-        <span class="close-modal" id="closeMascotas">&times;</span>
-        <h2>Mascotas en el viaje</h2>
-        <label>¿Llevas mascota?</label>
-        <select>
-            <option>No</option>
-            <option>Sí</option>
+      <span class="close-modal" id="closeMascotas">&times;</span>
+      <h2>Mascotas en el viaje</h2>
+
+      <form id="mascotaForm">
+        <label for="tieneMascota" style="color:#333;">¿Llevas mascota?</label>
+        <select id="tieneMascota">
+          <option value="no">No</option>
+          <option value="si">Sí</option>
         </select>
-        <input type="text" placeholder="Tipo de mascota (Perro, Gato...)">
-        <input type="text" placeholder="Nombre de la mascota">
-        <button>Guardar</button>
-    </div>
-</div>
 
-
-<!-- 🔹 Modal de Login / Registro -->
-<div class="modal-overlay" id="loginModal">
-    <div class="modal-login">
-        <span class="close-modal" id="closeLoginModal">&times;</span>
-        <h2>Bienvenido a <span class="brand">SinFronterApp</span></h2>
-        <p>Inicia sesión o crea una cuenta para gestionar tus documentos de viaje</p>
-
-        <!-- Pestañas -->
-        <div class="tabs">
-            <button class="tab active" id="loginTab">Iniciar Sesión</button>
-            <button class="tab" id="registerTab">Registrarse</button>
+        <input type="text" id="tipoMascota" placeholder="Tipo de mascota (Perro, Gato...)" />
+        <input type="text" id="nombreMascota" placeholder="Nombre de la mascota" />
+        <input type="number" id="edadMascota" placeholder="Edad (años)" min="0" />
+        <div style="text-align:right;margin-top:8px;">
+          <button type="submit" class="btn-upload">Guardar</button>
         </div>
-
-        <!-- 🔹 Formulario Login -->
-        <form id="loginForm">
-            <label>Email</label>
-            <input type="email" placeholder="tu@email.com" required>
-            <label>Contraseña</label>
-            <input type="password" placeholder="••••••••" required>
-            <a href="#" class="forgot">¿Olvidaste tu contraseña?</a>
-            <button type="submit" class="btn-submit">Iniciar Sesión</button>
-        </form>
-
-        <!-- 🔹 Formulario Registro -->
-        <form id="registerForm" style="display:none;">
-            <label>Nombre completo</label>
-            <input type="text" placeholder="Tu nombre" required>
-            <label>Email</label>
-            <input type="email" placeholder="tu@email.com" required>
-            <label>Contraseña</label>
-            <input type="password" placeholder="••••••••" required>
-            <button type="submit" class="btn-submit">Crear Cuenta</button>
-        </form>
+      </form>
     </div>
-</div>
+  </div>
 
-<!-- ✅ SECCIÓN 3: Funcionalidades principales -->
-<section class="features">
+  <!-- LOGIN / REGISTRO (igual) -->
+  <div class="modal-overlay" id="loginModal">
+    <div class="modal-login">
+      <span class="close-modal" id="closeLoginModal">&times;</span>
+      <h2>Bienvenido a <span class="brand">SinFronterApp</span></h2>
+      <p>Inicia sesión o crea una cuenta para gestionar tus documentos de viaje</p>
+
+      <div class="tabs">
+        <button class="tab active" id="loginTab">Iniciar Sesión</button>
+        <button class="tab" id="registerTab">Registrarse</button>
+      </div>
+
+      <form id="loginForm">
+        <label>Email</label>
+        <input type="email" placeholder="tu@email.com" required />
+        <label>Contraseña</label>
+        <input type="password" placeholder="••••••••" required />
+        <a href="#" class="forgot">¿Olvidaste tu contraseña?</a>
+        <button type="submit" class="btn-submit">Iniciar Sesión</button>
+      </form>
+
+      <form id="registerForm" style="display:none;">
+        <label>Nombre completo</label>
+        <input type="text" placeholder="Tu nombre" required />
+        <label>Email</label>
+        <input type="email" placeholder="tu@email.com" required />
+        <label>Contraseña</label>
+        <input type="password" placeholder="••••••••" required />
+        <button type="submit" class="btn-submit">Crear Cuenta</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- FEATURES, HOW-IT-WORKS, CHECKLIST, ETC. (conservados tal como los tenías) -->
+  <section class="features">
     <h2>¿Qué puedes hacer con <span>SinFronterApp?</span></h2>
     <div class="features-container">
-        <div class="feature-card">
-            <h3>📝 Checklist inteligente</h3>
-            <p>Genera una lista personalizada con los requisitos para viajar según tu destino.</p>
-        </div>
-        <div class="feature-card">
-            <h3>📁 Gestión de documentos</h3>
-            <p>Guarda tus pasaportes, visas y seguros en la nube de forma segura.</p>
-        </div>
-        <div class="feature-card">
-            <h3>🐾 Viajes con mascotas</h3>
-            <p>Registra a tus mascotas y recibe los requisitos sanitarios para tu viaje.</p>
-        </div>
-        <div class="feature-card">
-            <h3>🌍 Comercio exterior</h3>
-            <p>Accede a guías, permisos y seguimiento para importaciones y exportaciones.</p>
-        </div>
+      <div class="feature-card">
+        <h3>📝 Checklist inteligente</h3>
+        <p>Genera una lista personalizada con los requisitos para viajar según tu destino.</p>
+      </div>
+      <div class="feature-card">
+        <h3>📁 Gestión de documentos</h3>
+        <p>Guarda tus pasaportes, visas y seguros en la nube de forma segura.</p>
+      </div>
+      <div class="feature-card">
+        <h3>🐾 Viajes con mascotas</h3>
+        <p>Registra a tus mascotas y recibe los requisitos sanitarios para tu viaje.</p>
+      </div>
+      <div class="feature-card">
+        <h3>🌍 Comercio exterior</h3>
+        <p>Accede a guías, permisos y seguimiento para importaciones y exportaciones.</p>
+      </div>
     </div>
-</section>
+  </section>
 
-<!-- ✅ SECCIÓN 4: ¿Cómo funciona? -->
-<section class="how-it-works">
+  <section class="how-it-works">
     <h2>¿Cómo funciona?</h2>
     <div class="steps">
-        <div class="step">
-            <div class="number">1</div>
-            <p>Crea tu cuenta o inicia sesión.</p>
-        </div>
-        <div class="step">
-            <div class="number">2</div>
-            <p>Elige tu destino y completa la checklist interactiva.</p>
-        </div>
-        <div class="step">
-            <div class="number">3</div>
-            <p>Recibe alertas y viaja tranquilo con todo en regla.</p>
-        </div>
+      <div class="step"><div class="number">1</div><p>Crea tu cuenta o inicia sesión.</p></div>
+      <div class="step"><div class="number">2</div><p>Elige tu destino y completa la checklist interactiva.</p></div>
+      <div class="step"><div class="number">3</div><p>Recibe alertas y viaja tranquilo con todo en regla.</p></div>
     </div>
-</section>
+  </section>
 
-<!-- ✅ SECCIÓN 4: Checklist de Viaje -->
-<section class="checklist-section" id="checklist">
-  <h2>Checklist de Viaje Personalizada</h2>
-  <p>Selecciona tu destino y completa los documentos necesarios.</p>
+  <section class="checklist-section" id="checklist">
+    <h2>Checklist de Viaje Personalizada</h2>
+    <p>Selecciona tu destino y completa los documentos necesarios.</p>
+    <label for="countrySelect" class="country-label">Destino:</label>
+    <select id="countrySelect" class="country-select">
+      <option value="" disabled selected>Selecciona un país</option>
+      <option value="usa">Estados Unidos 🇺🇸</option>
+      <option value="spain">España 🇪🇸</option>
+      <option value="canada">Canadá 🇨🇦</option>
+    </select>
 
-  <!-- Selector de país -->
-  <label for="countrySelect" class="country-label">Destino:</label>
-  <select id="countrySelect" class="country-select">
-    <option value="" disabled selected>Selecciona un país</option>
-    <option value="usa">Estados Unidos 🇺🇸</option>
-    <option value="spain">España 🇪🇸</option>
-    <option value="canada">Canadá 🇨🇦</option>
-  </select>
+    <div class="progress-container"><div class="progress-bar" id="progressBar"></div></div>
+    <p class="progress-text" id="progressText">0% completado</p>
+    <div id="checklistItems" class="checklist-items"></div>
+  </section>
 
-  <!-- Barra de progreso -->
-  <div class="progress-container">
-    <div class="progress-bar" id="progressBar"></div>
-  </div>
-  <p class="progress-text" id="progressText">0% completado</p>
-
-  <!-- Checklist de documentos -->
-  <div id="checklistItems" class="checklist-items"></div>
-</section>
-
-<!-- ✅ PARTE 5: GESTIÓN DE DOCUMENTOS -->
-<section id="gestion-documentos" class="document-section">
+  <!-- PARTE 5 - GESTIÓN AVANZADA DE DOCUMENTOS (SE MANTIENE) -->
+  <section id="gestion-documentos" class="document-section">
     <h2 class="document-title">Gestión de Documentos</h2>
-    <p class="document-subtitle">
-        Almacena, organiza y mantén al día todos tus documentos de viaje en un solo lugar seguro.
-    </p>
+    <p class="document-subtitle">Almacena, organiza y mantén al día todos tus documentos de viaje en un solo lugar seguro.</p>
 
-    <!-- Barra de búsqueda + Botón subir -->
     <div class="document-header">
-        <input type="text" id="buscarDocumento" placeholder="Buscar documento..." />
-        <button class="btn-upload" id="btnSubirDocumento">+ Subir Documento</button>
+      <input type="text" id="buscarDocumento" placeholder="Buscar documento..." />
+      <button class="btn-upload" id="btnSubirDocumento">+ Subir Documento</button>
     </div>
 
-    <!-- Contadores -->
     <div class="document-stats">
-        <div class="stat-card">
-            <h3 id="totalDocs">0</h3>
-            <p>Documentos guardados</p>
-        </div>
-        <div class="stat-card">
-            <h3 id="docsVencer">0</h3>
-            <p>Próximos a vencer</p>
-        </div>
-        <div class="stat-card">
-            <h3 id="docsVigentes">0</h3>
-            <p>Documentos vigentes</p>
-        </div>
+      <div class="stat-card"><h3 id="totalDocs">0</h3><p>Documentos guardados</p></div>
+      <div class="stat-card"><h3 id="docsVencer">0</h3><p>Próximos a vencer</p></div>
+      <div class="stat-card"><h3 id="docsVigentes">0</h3><p>Documentos vigentes</p></div>
     </div>
 
-    <!-- Lista de documentos -->
     <div id="listaDocumentos" class="document-list">
-        <!-- Aquí se insertan los documentos con JS -->
+      <!-- Aquí inserta el JS (sinfronter_docs) la lista completa -->
     </div>
-</section>
+  </section>
 
-<!-- ✅ Modal para subir documento -->
-<div id="modalSubirDocumento" class="modal-doc">
-    <div class="modal-content-doc">
-        <span class="close-modal-doc" id="cerrarModalDoc">&times;</span>
-        <h3>Subir Documento</h3>
-        <input type="text" id="nombreDocumento" placeholder="Nombre del documento" required>
-        <input type="file" id="archivoDocumento" accept=".pdf" required>
-        <label>Fecha de vencimiento:</label>
-        <input type="date" id="fechaVencimiento" required>
-        <button id="guardarDocumento" class="btn-guardar">Guardar</button>
-    </div>
-</div>
-
-<!-- ✅ Modal para vista previa PDF -->
-<div id="modalPDF" class="modal-doc">
-    <div class="modal-content-pdf">
-        <span class="close-modal-doc" id="cerrarModalPDF">&times;</span>
-        <iframe id="visorPDF" src="" frameborder="0"></iframe>
-    </div>
-</div>
-
-<!-- ===== PARTE 6 - COMERCIO EXTERIOR (fragmento) ===== -->
-<section id="comercio-exterior" class="commerce-section">
-  <div class="commerce-inner">
-   <div class="commerce-header">
-  <h2>Comercio Exterior</h2>
-  <p class="commerce-desc">Seguimiento de contenedores, gestión documental y contacto con agentes y asesores.</p>
-</div>
-    <!-- Tabs -->
-    <nav class="commerce-tabs">
-      <button class="tab active" data-tab="tab-carga">📦 Carga / Contenedores</button>
-      <button class="tab" data-tab="tab-docs">📑 Documentos</button>
-      <button class="tab" data-tab="tab-tools">🛠 Herramientas</button>
-      <button class="tab" data-tab="tab-premium">⭐ Premium</button>
-    </nav>
-
-    <!-- Top controls -->
-    <div class="commerce-top">
-      <div class="stats-compact">
-        <div class="stat small"><div class="stat-num" id="stat-active">0</div><div class="stat-label">Procesos</div></div>
-        <div class="stat small"><div class="stat-num" id="stat-await">0</div><div class="stat-label">Pendientes</div></div>
-        <div class="stat small"><div class="stat-num" id="stat-complete">0</div><div class="stat-label">Completos</div></div>
-      </div>
-
-      <div class="controls-compact">
-        <input id="searchCommerce" class="input-search" placeholder="Buscar proceso..." />
-        <button id="btnNewCommerce" class="btn primary">+ Nuevo Proceso</button>
-      </div>
-    </div>
-
-    <!-- TAB CONTENT: Carga / Contenedores -->
-    <div id="tab-carga" class="tab-panel">
-      <h3 class="panel-title">Procesos y contenedores</h3>
-      <div id="processList" class="process-list">
-        <!-- JS render: blank initially -->
-      </div>
-      <p class="muted small">Haz clic en "Avanzar" para aumentar progreso. El estado se guarda automáticamente.</p>
-    </div>
-
-    <!-- TAB CONTENT: Documentos (comercio) -->
-    <div id="tab-docs" class="tab-panel hidden">
-      <h3 class="panel-title">Documentos de Comercio</h3>
-      <div class="doc-controls">
-        <input id="commerceFileInput" type="file" accept="application/pdf,image/*" />
-        <input id="commerceDocName" type="text" placeholder="Nombre del documento (ej: factura)" />
-        <button id="commerceUploadBtn" class="btn">Subir</button>
-      </div>
-      <div id="commerceDocsList" class="commerce-docs-list"></div>
-    </div>
-
-    <!-- TAB CONTENT: Herramientas -->
-    <div id="tab-tools" class="tab-panel hidden">
-      <h3 class="panel-title">Herramientas & Contactos</h3>
-      <div class="tools-actions">
-        <input id="toolName" type="text" placeholder="Nombre (Agente / Abogado)" />
-        <input id="toolContact" type="text" placeholder="Correo o teléfono" />
-        <select id="toolType"><option value="agente">Agente aduanal</option><option value="abogado">Abogado</option></select>
-        <button id="addToolBtn" class="btn">Agregar</button>
-      </div>
-      <div id="toolsList" class="tools-list"></div>
-    </div>
-
-    <!-- TAB CONTENT: Premium placeholder -->
-    <div id="tab-premium" class="tab-panel hidden">
-      <h3 class="panel-title">Premium - Integración de transporte</h3>
-      <p class="muted">Conecta tus procesos con empresas de transporte (funcionalidad Premium - en desarrollo).</p>
-      <div class="premium-placeholder">Disponible en planes Premium</div>
-    </div>
-  </div>
-</section>
-
-<!-- Modal: Nuevo Proceso -->
-<div id="modalNewProcess" class="modal-wrap">
-  <div class="modal-card">
-    <button class="modal-close" id="closeNewProcess">&times;</button>
-    <h3>Crear nuevo proceso</h3>
-    <input id="newName" type="text" placeholder="Nombre del proceso (ej: Maquinaria)" />
-    <input id="newLocation" type="text" placeholder="Origen / Destino (ej: Desde: China)" />
-    <select id="newType"><option value="importacion">Importación</option><option value="exportacion">Exportación</option></select>
-    <div class="row">
-      <label>Progreso inicial: <span id="newProgressVal">0</span>%</label>
-      <input id="newProgress" type="range" min="0" max="100" value="0" />
-    </div>
-    <div class="modal-actions">
-      <button id="saveNewProcess" class="btn primary">Guardar proceso</button>
-      <button id="cancelNewProcess" class="btn outline">Cancelar</button>
-    </div>
-  </div>
-</div>
-
-<!-- Modal: Document Preview -->
-<div id="modalPreview" class="modal-wrap">
-  <div class="modal-card wide">
-    <button class="modal-close" id="closePreview">&times;</button>
-    <iframe id="previewFrame" src="" frameborder="0"></iframe>
-  </div>
-</div>
-
-<!-- 🌟 SECCIÓN PLANES PREMIUM -->
-
-<section class="pricing-section" id="planes">
-  <h2>Planes Premium</h2>
-  <p class="pricing-subtitle">Elige el plan ideal para ti o tu empresa</p>
-
-  <div class="pricing-cards">
-    <!-- Plan Gratuito -->
-    <div class="card">
-      <h3>Gratuito</h3>
-      <p class="price">$0 COP</p>
-      <ul>
-        <li>✔ Acceso limitado a funciones</li>
-        <li>✔ 5 documentos al mes</li>
-        <li>✔ Soporte por correo</li>
-      </ul>
-      <button class="btn-plan" onclick="openModal('Gratuito')">Seleccionar</button>
-    </div>
-
-    <!-- Plan Premium -->
-    <div class="card featured">
-      <h3>Premium</h3>
-      <p class="price">$19.999 COP / mes</p>
-      <ul>
-        <li>✔ Acceso ilimitado</li>
-        <li>✔ Sin anuncios</li>
-        <li>✔ Exportar en PDF y Word</li>
-        <li>✔ Soporte prioritario</li>
-      </ul>
-      <button class="btn-plan" onclick="openModal('Premium')">Elegir Premium</button>
-    </div>
-
-    <!-- Plan Empresarial -->
-    <div class="card">
-      <h3>Empresarial</h3>
-      <p class="price">$99.999 COP / mes</p>
-      <ul>
-        <li>✔ Todo lo del plan premium</li>
-        <li>✔ Múltiples usuarios</li>
-        <li>✔ Panel de administración</li>
-        <li>✔ Soporte personalizado 24/7</li>
-      </ul>
-      <button class="btn-plan" onclick="openModal('Empresarial')">Contactar</button>
-    </div>
-  </div>
-</section>
-
-<!-- 🌟 MODAL DE PAGO -->
-<div id="paymentModal" class="modal">
+<!-- 🗂️ Modal para añadir documento -->
+<div id="modalDocumento" class="modal">
   <div class="modal-content">
-    <span class="close" onclick="closeModal()">&times;</span>
-    <h2 id="modal-title">Procesar pago</h2>
-    <p>Estás a punto de elegir el plan: <strong id="selected-plan"></strong></p>
-    <form>
-      <input type="text" placeholder="Nombre completo" required>
-      <input type="email" placeholder="Correo electrónico" required>
-      <input type="text" placeholder="Número de tarjeta" required>
-      <button type="submit" class="btn-pay">Confirmar pago</button>
-    </form>
+    <!-- Botón X para cerrar -->
+    <span id="btnCerrarModalDocX" class="close">&times;</span>
+    <h2>Subir documento</h2>
+
+    <!-- Campos del formulario -->
+    <div class="modal-body">
+      <label for="nombreDocumento">Nombre del documento:</label>
+      <input type="text" id="nombreDocumento" placeholder="Ej. Pasaporte" required>
+
+      <label for="fechaDocumento">Fecha de emisión:</label>
+      <input type="date" id="fechaDocumento" required>
+    </div>
+
+    <!-- Botones de acción -->
+    <div class="modal-actions">
+      <button id="btnGuardarDoc" class="btn-guardar">Guardar</button>
+      <button id="btnCancelarDoc" class="btn-cancelar">Cancelar</button>
+    </div>
   </div>
 </div>
 
-<!-- ✅ FOOTER -->
-<footer>
-    <div class="footer-container">
-        <div class="footer-logo">
-            <img src="/imagenes/image.png" alt="Logo">
-            <p>SinFronterApp © 2025</p>
-        </div>
-        <div class="footer-links">
-            <a href="#">Inicio</a>
-            <a href="#">Premium</a>
-            <a href="#">Comercio</a>
-            <a href="#">Contacto</a>
-        </div>
-        <div class="footer-social">
-            <a href="#">🌐</a>
-            <a href="#">📷</a>
-            <a href="#">💼</a>
-        </div>
+  <!-- Modal vista previa PDF (parte avanzada) -->
+  <div id="modalPDF" class="modal-doc">
+    <div class="modal-content-pdf">
+      <span class="close-modal-doc" id="cerrarModalPDF">&times;</span>
+      <iframe id="visorPDF" src="" frameborder="0"></iframe>
     </div>
-</footer> 
+  </div>
 
+  <!-- PARTE 6 - COMERCIO EXTERIOR (conservada tal cual) -->
+  <section id="comercio-exterior" class="commerce-section">
+    <div class="commerce-inner">
+      <div class="commerce-header">
+        <h2>Comercio Exterior</h2>
+        <p class="commerce-desc">Seguimiento de contenedores, gestión documental y contacto con agentes y asesores.</p>
+      </div>
+
+      <nav class="commerce-tabs">
+        <button class="tab active" data-tab="tab-carga">📦 Carga / Contenedores</button>
+        <button class="tab" data-tab="tab-docs">📑 Documentos</button>
+        <button class="tab" data-tab="tab-tools">🛠 Herramientas</button>
+        <button class="tab" data-tab="tab-premium">⭐ Premium</button>
+      </nav>
+
+      <div class="commerce-top">
+        <div class="stats-compact">
+          <div class="stat small"><div class="stat-num" id="stat-active">0</div><div class="stat-label">Procesos</div></div>
+          <div class="stat small"><div class="stat-num" id="stat-await">0</div><div class="stat-label">Pendientes</div></div>
+          <div class="stat small"><div class="stat-num" id="stat-complete">0</div><div class="stat-label">Completos</div></div>
+        </div>
+
+        <div class="controls-compact">
+          <input id="searchCommerce" class="input-search" placeholder="Buscar proceso..." />
+          <button id="btnNewCommerce" class="btn primary">+ Nuevo Proceso</button>
+        </div>
+      </div>
+
+      <div id="tab-carga" class="tab-panel">
+        <h3 class="panel-title">Procesos y contenedores</h3>
+        <div id="processList" class="process-list"></div>
+        <p class="muted small">Haz clic en "Avanzar" para aumentar progreso. El estado se guarda automáticamente.</p>
+      </div>
+
+      <div id="tab-docs" class="tab-panel hidden">
+        <h3 class="panel-title">Documentos de Comercio</h3>
+        <div class="doc-controls">
+          <input id="commerceFileInput" type="file" accept="application/pdf,image/*" />
+          <input id="commerceDocName" type="text" placeholder="Nombre del documento (ej: factura)" />
+          <button id="commerceUploadBtn" class="btn">Subir</button>
+        </div>
+        <div id="commerceDocsList" class="commerce-docs-list"></div>
+      </div>
+
+      <div id="tab-tools" class="tab-panel hidden">
+        <h3 class="panel-title">Herramientas & Contactos</h3>
+        <div class="tools-actions">
+          <input id="toolName" type="text" placeholder="Nombre (Agente / Abogado)" />
+          <input id="toolContact" type="text" placeholder="Correo o teléfono" />
+          <select id="toolType"><option value="agente">Agente aduanal</option><option value="abogado">Abogado</option></select>
+          <button id="addToolBtn" class="btn">Agregar</button>
+        </div>
+        <div id="toolsList" class="tools-list"></div>
+      </div>
+
+      <div id="tab-premium" class="tab-panel hidden">
+        <h3 class="panel-title">Premium - Integración de transporte</h3>
+        <p class="muted">Conecta tus procesos con empresas de transporte (funcionalidad Premium - en desarrollo).</p>
+        <div class="premium-placeholder">Disponible en planes Premium</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal: Nuevo Proceso -->
+  <div id="modalNewProcess" class="modal-wrap">
+    <div class="modal-card">
+      <button class="modal-close" id="closeNewProcess">&times;</button>
+      <h3>Crear nuevo proceso</h3>
+      <input id="newName" type="text" placeholder="Nombre del proceso (ej: Maquinaria)" />
+      <input id="newLocation" type="text" placeholder="Origen / Destino (ej: Desde: China)" />
+      <select id="newType"><option value="importacion">Importación</option><option value="exportacion">Exportación</option></select>
+      <div class="row">
+        <label>Progreso inicial: <span id="newProgressVal">0</span>%</label>
+        <input id="newProgress" type="range" min="0" max="100" value="0" />
+      </div>
+      <div class="modal-actions">
+        <button id="saveNewProcess" class="btn primary">Guardar proceso</button>
+        <button id="cancelNewProcess" class="btn outline">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Document Preview -->
+  <div id="modalPreview" class="modal-wrap">
+    <div class="modal-card wide">
+      <button class="modal-close" id="closePreview">&times;</button>
+      <iframe id="previewFrame" src="" frameborder="0"></iframe>
+    </div>
+  </div>
+
+  <!-- SECCIÓN PLANES PREMIUM (conservada) -->
+  <section class="pricing-section" id="planes">
+    <h2>Planes Premium</h2>
+    <p class="pricing-subtitle">Elige el plan ideal para ti o tu empresa</p>
+
+    <div class="pricing-cards">
+      <div class="card">
+        <h3>Gratuito</h3>
+        <p class="price">$0 COP</p>
+        <ul><li>✔ Acceso limitado a funciones</li><li>✔ 5 documentos al mes</li><li>✔ Soporte por correo</li></ul>
+        <button class="btn-plan" onclick="openModal('Gratuito')">Seleccionar</button>
+      </div>
+      <div class="card featured">
+        <h3>Premium</h3>
+        <p class="price">$19.999 COP / mes</p>
+        <ul><li>✔ Acceso ilimitado</li><li>✔ Sin anuncios</li><li>✔ Exportar en PDF y Word</li><li>✔ Soporte prioritario</li></ul>
+        <button class="btn-plan" onclick="openModal('Premium')">Elegir Premium</button>
+      </div>
+      <div class="card">
+        <h3>Empresarial</h3>
+        <p class="price">$99.999 COP / mes</p>
+        <ul><li>✔ Todo lo del plan premium</li><li>✔ Múltiples usuarios</li><li>✔ Panel de administración</li><li>✔ Soporte personalizado 24/7</li></ul>
+        <button class="btn-plan" onclick="openModal('Empresarial')">Contactar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL DE PAGO -->
+  <div id="paymentModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h2 id="modal-title">Procesar pago</h2>
+      <p>Estás a punto de elegir el plan: <strong id="selected-plan"></strong></p>
+      <form>
+        <input type="text" placeholder="Nombre completo" required />
+        <input type="email" placeholder="Correo electrónico" required />
+        <input type="text" placeholder="Número de tarjeta" required />
+        <button type="submit" class="btn-pay">Confirmar pago</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- PANEL-TRAMITES (botones que acordamos) -->
+  <section class="panel-tramites" id="panelTramites">
+    <h2>📁 Subida y Organización de Documentos</h2>
+    <button class="btn-upload" id="btnAbrirModalDoc">➕ Añadir Documento</button>
+    <div id="listaDocumentosPanel" class="lista-items"></div>
+
+    <hr>
+
+    <h2>📅 Agenda de Reuniones</h2>
+    <button class="btn-primary" id="btnAbrirModalReunion">📅 Agendar Reunión</button>
+    <div id="listaReunionesPanel" class="lista-items"></div>
+  </section>
+
+  <!-- MODAL: SUBIR DOCUMENTO (simple) - estos IDs coinciden con lo que tu script "simple" espera -->
+  <div class="modal" id="modalDocumento">
+    <div class="modal-content">
+      <h3>Subir nuevo documento</h3>
+      <label>Nombre del documento:</label>
+      <input type="text" id="nombreDocumentoSimple" placeholder="Ej. Pasaporte" />
+      <label>Fecha:</label>
+      <input type="date" id="fechaDocumentoSimple" />
+      <label>Archivo:</label>
+      <input type="file" id="archivoDocumentoSimple" />
+      <div class="modal-actions">
+        <button class="btn-upload" id="btnGuardarDocSimple">Guardar Documento</button>
+        <button class="btn-cancel" id="btnCerrarModalDocSimple">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: AGENDAR REUNIÓN (simple) -->
+  <div class="modal" id="modalReunionSimple">
+    <div class="modal-content">
+      <h3>Agendar nueva reunión</h3>
+      <label>Tipo de especialista:</label>
+      <select id="tipoReunionSimple">
+        <option value="">Seleccionar...</option>
+        <option value="Migración">Migración</option>
+        <option value="Comercio Exterior">Comercio Exterior</option>
+        <option value="Legal">Legal</option>
+        <option value="Asesoría General">Asesoría General</option>
+      </select>
+      <label>Fecha y hora:</label>
+      <input type="datetime-local" id="fechaReunionSimple" />
+      <label>Descripción:</label>
+      <textarea id="descripcionReunionSimple" placeholder="Motivo de la reunión..."></textarea>
+      <div class="modal-actions">
+        <button class="btn-upload" id="btnGuardarReunionSimple">Guardar Reunión</button>
+        <button class="btn-cancel" id="btnCerrarModalReunionSimple">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER (igual) -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-logo">
+        <img src="/imagenes/image.png" alt="Logo" />
+        <p>SinFronterApp © 2025</p>
+      </div>
+      <div class="footer-links"><a href="#">Inicio</a><a href="#">Premium</a><a href="#">Comercio</a><a href="#">Contacto</a></div>
+      <div class="footer-social"><a href="#">🌐</a><a href="#">📷</a><a href="#">💼</a></div>
+    </div>
+  </footer>
+
+  <!-- ÚNICA carga del script (nombre: script.js) -->
+  <script src="script.js"></script>
 </body>
-<script src="script.js"></script>
 </html>
